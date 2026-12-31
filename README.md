@@ -2,7 +2,7 @@
 
 [Dylan Taylor](https://orcid.org/0009-0002-2407-2482) · Independent researcher · 31 December 2026
 
-**[Read the preprint](Paper-A.pdf)** &nbsp; · &nbsp; [Verification package](Paper-A-v1.zip) &nbsp; · &nbsp; [SHA-256 checksums](SHA256SUMS)
+**[Read the preprint](Paper-A.pdf)** &nbsp; · &nbsp; [Verification package](Paper-A-v1.zip) &nbsp; · &nbsp; [Replication data and checksums](https://github.com/DTaylor2027/conductivity-measurements/releases/tag/v1)
 
 ## Main results
 
@@ -21,27 +21,40 @@ Pages 2–3 summarize the results. Section 9 proves the positive measurement cou
 
 ## Reproduce the checks
 
-The ZIP contains the preprint, LaTeX sources, figures, six-page proof note, Lean 4.37.1 sources, Python checks and verification logs. The numerical replication data are intended for Harvard Dataverse. The dataset DOI is pending. No identifier has been assigned to this paper in this repository.
+Download the seven named assets from the [v1 release](https://github.com/DTaylor2027/conductivity-measurements/releases/tag/v1) into one folder. Use `Paper-A-v1.zip` for the LaTeX sources, figures, proof note, Lean 4.37.1 files, Python checks and logs. The automatically generated GitHub source archives contain a copy of this ZIP. The release also supplies all the data needed for verification. References in the ZIP to Harvard Dataverse describe a planned deposit. No dataset DOI is needed.
 
-Download the three files below into one folder and check their integrity. After extracting the verification ZIP, the source-only check uses Python 3.12 and the standard library.
+| Download | Contents |
+|---|---|
+| [Paper-A.pdf](Paper-A.pdf) | 41-page preprint |
+| [Paper-A-v1.zip](Paper-A-v1.zip) | Manuscript, formal proofs and verification code |
+| [SHA256SUMS](SHA256SUMS) | Checksums for the PDF and ZIP |
+| [Paper-A-data-v1.tar.gz](https://github.com/DTaylor2027/conductivity-measurements/releases/download/v1/Paper-A-data-v1.tar.gz) | Three inputs for the verification scripts |
+| [mesh-ratios-v1.json](https://github.com/DTaylor2027/conductivity-measurements/releases/download/v1/mesh-ratios-v1.json) | Exact moments and ratio enclosures for 18 constructions |
+| [README.txt](https://github.com/DTaylor2027/conductivity-measurements/releases/download/v1/README.txt) | Data definitions and provenance |
+| [SHA256SUMS.txt](https://github.com/DTaylor2027/conductivity-measurements/releases/download/v1/SHA256SUMS.txt) | Checksums for the data and data guide |
+
+With Python 3.12, check the downloads and the internal manifests. Leave the data tarball compressed.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c SHA256SUMS.txt
 unzip Paper-A-v1.zip
 cd Paper-A-v1
-python3 -B check.py --manifest
+python3 -B check.py --data ../Paper-A-data-v1.tar.gz --manifest
 ```
 
-Once the companion data are available, place `Paper-A-data-v1.tar.gz` alongside the extracted folder. Install the dependencies in `requirements-checks.txt`. From `Paper-A-v1/` run
+To run the numerical and symbolic checks, use a fresh virtual environment and a new output directory.
 
 ```sh
-python3 -B check.py --data ../Paper-A-data-v1.tar.gz --out ../paper-run
+python3 -m venv ../paper-env
+../paper-env/bin/python -m pip install -r requirements-checks.txt
+../paper-env/bin/python -B check.py --data ../Paper-A-data-v1.tar.gz --out ../paper-run
 ```
 
-The command checks the files and runs the numerical and symbolic verification in a fresh working directory. The README inside the ZIP describes the separate Lean and LaTeX builds.
+The README inside the ZIP gives separate instructions for replaying the Lean proofs and rebuilding the PDF.
 
-| File | Contents |
-|---|---|
-| [Paper-A.pdf](Paper-A.pdf) | 41-page manuscript |
-| [Paper-A-v1.zip](Paper-A-v1.zip) | Proofs, sources, verification code and documentation |
-| [SHA256SUMS](SHA256SUMS) | Checksums of the PDF and ZIP |
+## Citation and license
+
+Dylan Taylor (2026). *Two real conductivity measurements or one complex measurement can rule out three layer directions*. [Preprint, v1](https://github.com/DTaylor2027/conductivity-measurements/releases/tag/v1).
+
+© 2026 Dylan Taylor. The v1 preprint and its original figures are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). This grant covers the paper wherever it appears in this release. It excludes the software, replication data and third-party material.

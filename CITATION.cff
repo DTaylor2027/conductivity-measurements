@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the preprint for the paper. The companion data record is pending."
+message: "Cite the v1 preprint and identify any verification files or data used from the same release."
 title: "Two real conductivity measurements or one complex measurement can rule out three layer directions — verification code and formal proofs"
 type: software
 authors:
@@ -17,5 +17,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-2407-2482"
   year: 2026
   version: "v1"
-  url: "https://github.com/DTaylor2027/conductivity-measurements"
+  url: "https://github.com/DTaylor2027/conductivity-measurements/releases/tag/v1"
   notes: "Preprint, manuscript dated 31 December 2026."
